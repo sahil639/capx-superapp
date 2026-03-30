@@ -20,6 +20,17 @@ const WALLET_TOKENS = [
   { name: "CAPX", ticker: "CAPX", amount: 5000, value: 302.50, change: 0.41, color: "#f59e0b" },
 ];
 
+const STORE_ITEMS = [
+  { id: 1, name: "Kirrin Pro", ticker: "KIRRIN", category: "AI Assistant", description: "Advanced AI assistant with memory, custom personas, and API access.", price: 500, currency: "CAPX", rating: 4.8, reviews: 1204, installs: "13.2K", badge: "FEATURED", color: "#6366f1" },
+  { id: 2, name: "Bite AI Premium", ticker: "BITE", category: "Health", description: "Personalized nutrition coach, meal tracking, and health analytics.", price: 300, currency: "CAPX", rating: 4.6, reviews: 870, installs: "8.6K", badge: "TOP RATED", color: "#22c55e" },
+  { id: 3, name: "Nexus Analytics", ticker: "NEXUS", category: "Finance", description: "On-chain portfolio analytics, DeFi yield tracker, and risk dashboard.", price: 1200, currency: "CAPX", rating: 4.9, reviews: 3100, installs: "31K", badge: "BESTSELLER", color: "#a855f7" },
+  { id: 4, name: "DevX Toolkit", ticker: "DEVX", category: "Developer", description: "AI code review, auto-docs, and smart contract auditing suite.", price: 800, currency: "CAPX", rating: 4.7, reviews: 412, installs: "4.1K", badge: "NEW", color: "#f59e0b" },
+  { id: 5, name: "Muse Studio", ticker: "MUSE", category: "Creative", description: "AI image, music, and story generation with export to NFT.", price: 400, currency: "CAPX", rating: 4.5, reviews: 780, installs: "7.8K", badge: null, color: "#ec4899" },
+  { id: 6, name: "Zora Gaming Hub", ticker: "ZORA", category: "Gaming", description: "In-game AI companions, strategy advisor, and cross-game asset manager.", price: 250, currency: "CAPX", rating: 4.3, reviews: 620, installs: "12.4K", badge: "HOT", color: "#14b8a6" },
+  { id: 7, name: "Atlas Research", ticker: "ATLAS", category: "Research", description: "Deep research AI with web crawling, summarization, and citation export.", price: 1500, currency: "CAPX", rating: 4.9, reviews: 4200, installs: "42K", badge: "BESTSELLER", color: "#f97316" },
+  { id: 8, name: "Reply Inbox", ticker: "REPLY", category: "Productivity", description: "AI email & message composer, smart replies, and meeting scheduler.", price: 200, currency: "CAPX", rating: 4.4, reviews: 540, installs: "5.4K", badge: null, color: "#3b82f6" },
+];
+
 const LAUNCHES = [
   { name: "DevX", ticker: "DEVX", category: "Developer Tools", status: "live", target: "100,000 CAPX", slots: 500, filled: 4000, total: 10000, ends: "02:14:33", mcap: "$200K FDV", raise: "999,999 / 100,000", overfunded: true },
   { name: "Aria", ticker: "ARIA", category: "AI Companion", status: "upcoming", target: "50,000 CAPX", slots: 250, filled: 0, total: 5000, ends: "Starts in 6h", mcap: "$500K FDV", raise: "0 / 50,000", overfunded: false },
@@ -64,6 +75,8 @@ export default function CapxApp() {
   const [tradeTab, setTradeTab] = useState("buy");
   const [amount, setAmount] = useState("");
   const [listTab, setListTab] = useState("trending");
+  const [storeFilter, setStoreFilter] = useState("All");
+  const [storeSearch, setStoreSearch] = useState("");
 
   const cats = ["All", "AI Assistant", "Health", "Productivity", "Finance", "Developer", "Creative", "Gaming", "Research"];
   const sorted = [...TOKENS]
@@ -75,6 +88,7 @@ export default function CapxApp() {
   const nav = [
     { id: "trade", label: "TRADE" },
     { id: "launchpad", label: "LAUNCHPAD" },
+    { id: "store", label: "STORE" },
     { id: "wallet", label: "WALLET" },
     { id: "profile", label: "PROFILE" },
   ];
@@ -489,6 +503,97 @@ export default function CapxApp() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* STORE PAGE */}
+      {page === "store" && (
+        <div style={{ maxWidth: 900, margin: "0 auto", padding: 20 }}>
+          {/* Header */}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: 16, letterSpacing: "0.05em" }}>APP STORE</div>
+              <div style={{ color: "#555", fontSize: 10, marginTop: 2 }}>Purchase AI app access with CAPX tokens</div>
+            </div>
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <input
+                placeholder="Search apps..."
+                value={storeSearch}
+                onChange={e => setStoreSearch(e.target.value)}
+                style={{ ...styles.input, width: 180, padding: "5px 10px", fontSize: 11 }}
+              />
+              <div style={{ background: "#111", border: "1px solid #1e1e1e", borderRadius: 4, padding: "5px 10px", fontSize: 10, color: "#888" }}>
+                BAL: <span style={{ color: "#f59e0b", fontWeight: 700 }}>5,000 CAPX</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Stats bar */}
+          <div style={{ ...styles.statGrid, marginBottom: 16, borderRadius: 6, overflow: "hidden" }}>
+            {[["APPS LISTED", "8"], ["TOTAL INSTALLS", "124K+"], ["AVG RATING", "4.6 ★"], ["CAPX SPENT", "$48.2K"]].map(([l, v]) => (
+              <div key={l} style={styles.statCell}>
+                <div style={styles.statLabel}>{l}</div>
+                <div style={{ ...styles.statVal, fontSize: 12 }}>{v}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Category filter */}
+          <div style={{ ...styles.filterBar, marginBottom: 12, padding: "8px 0" }}>
+            <span style={{ color: "#444", fontSize: 10, marginRight: 4 }}>CATEGORY:</span>
+            {["All", "AI Assistant", "Health", "Finance", "Developer", "Creative", "Gaming", "Research", "Productivity"].map(c => (
+              <button key={c} style={styles.filterBtn(storeFilter === c)} onClick={() => setStoreFilter(c)}>{c}</button>
+            ))}
+          </div>
+
+          {/* App grid */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 10 }}>
+            {STORE_ITEMS
+              .filter(item => (storeFilter === "All" || item.category === storeFilter) &&
+                (!storeSearch || item.name.toLowerCase().includes(storeSearch.toLowerCase()) || item.category.toLowerCase().includes(storeSearch.toLowerCase())))
+              .map(item => (
+                <div key={item.id} style={{ ...styles.card, display: "flex", flexDirection: "column", gap: 10, position: "relative" }}>
+                  {item.badge && (
+                    <span style={{ position: "absolute", top: 10, right: 10, ...styles.pill(item.badge === "NEW" ? "#3b82f6" : item.badge === "HOT" ? "#ef4444" : item.badge === "FEATURED" ? "#6366f1" : item.badge === "TOP RATED" ? "#22c55e" : "#f59e0b") }}>
+                      {item.badge}
+                    </span>
+                  )}
+
+                  <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
+                    <div style={{ width: 44, height: 44, borderRadius: 10, background: item.color + "22", border: `1px solid ${item.color}44`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, flexShrink: 0, color: item.color }}>
+                      {item.name[0]}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 1 }}>{item.name}</div>
+                      <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
+                        <CategoryBadge cat={item.category} />
+                        <span style={{ color: "#555", fontSize: 9 }}>${item.ticker}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ color: "#666", fontSize: 10, lineHeight: 1.5 }}>{item.description}</div>
+
+                  <div style={{ display: "flex", justifyContent: "space-between", color: "#555", fontSize: 9 }}>
+                    <span>★ {item.rating} ({item.reviews.toLocaleString()} reviews)</span>
+                    <span>{item.installs} installs</span>
+                  </div>
+
+                  <div style={{ display: "flex", gap: 6, alignItems: "center", marginTop: "auto" }}>
+                    <button style={{ ...styles.btn(item.color), flex: 1, padding: "7px", fontSize: 10, color: "#000" }}>
+                      GET — {item.price.toLocaleString()} CAPX
+                    </button>
+                    <button style={{ padding: "7px 10px", background: "#1a1a1a", border: "1px solid #2a2a2a", color: "#888", borderRadius: 4, cursor: "pointer", fontFamily: "inherit", fontSize: 10 }}>
+                      ♡
+                    </button>
+                  </div>
+                </div>
+              ))}
+          </div>
+
+          {STORE_ITEMS.filter(item => (storeFilter === "All" || item.category === storeFilter) && (!storeSearch || item.name.toLowerCase().includes(storeSearch.toLowerCase()))).length === 0 && (
+            <div style={{ textAlign: "center", color: "#444", padding: 40, fontSize: 11 }}>No apps found matching your search.</div>
+          )}
         </div>
       )}
 
